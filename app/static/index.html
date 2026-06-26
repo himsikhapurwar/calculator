@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SymPy-Powered Scientific Graphing Calculator. A premium retro-futuristic dark mode calculator interface.">
+    <title>Quantum Slate // Advanced SymPy Calculator</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-container"></div>
+    <div class="console-wrapper">
+        <!-- Header -->
+        <header class="console-header">
+            <div class="header-logo">
+                <span class="logo-accent">//</span> QUANTUM_SLATE
+                <span class="version-tag">v2.1_sympy</span>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <span class="status-text">ENGINE: SYMPY_ONLINE</span>
+                <button id="sound-toggle" class="control-btn" title="Toggle Tactile Audio Feedback">
+                    <svg class="sound-icon icon-on" viewBox="0 0 24 24">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                    <svg class="sound-icon icon-off hidden" viewBox="0 0 24 24">
+                        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.85 5 3.53 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="console-body">
+            <!-- Left Side: Calculator Core -->
+            <section class="calculator-panel">
+                <!-- Display Section -->
+                <div class="display-container">
+                    <div class="display-history" id="expression-preview"></div>
+                    <div class="display-main">
+                        <input type="text" id="calc-display" class="calc-input" placeholder="0" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="display-status" id="calc-status">READY</div>
+                </div>
+
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="basic">STANDARD</button>
+                    <button class="mode-btn" data-mode="scientific">SCIENTIFIC</button>
+                    <button class="mode-btn" data-mode="calculus">CALCULUS</button>
+                </div>
+
+                <!-- Keypads -->
+                <div class="keypad-container">
+                    <!-- Basic Keypad (Always Visible) -->
+                    <div class="keypad basic-grid" id="basic-keypad">
+                        <button class="key key-function" data-action="clear">AC</button>
+                        <button class="key key-function" data-action="backspace">⌫</button>
+                        <button class="key key-operator" data-val="(">(</button>
+                        <button class="key key-operator" data-val=")">)</button>
+
+                        <button class="key key-number" data-val="7">7</button>
+                        <button class="key key-number" data-val="8">8</button>
+                        <button class="key key-number" data-val="9">9</button>
+                        <button class="key key-operator" data-val="÷">÷</button>
+
+                        <button class="key key-number" data-val="4">4</button>
+                        <button class="key key-number" data-val="5">5</button>
+                        <button class="key key-number" data-val="6">6</button>
+                        <button class="key key-operator" data-val="×">×</button>
+
+                        <button class="key key-number" data-val="1">1</button>
+                        <button class="key key-number" data-val="2">2</button>
+                        <button class="key key-number" data-val="3">3</button>
+                        <button class="key key-operator" data-val="-">-</button>
+
+                        <button class="key key-number" data-val="0">0</button>
+                        <button class="key key-number" data-val=".">.</button>
+                        <button class="key key-operator" data-val="^">^</button>
+                        <button class="key key-operator" data-val="+">+</button>
+                    </div>
+
+                    <!-- Scientific Keypad (Hidden by default, shown based on Mode) -->
+                    <div class="keypad scientific-grid hidden" id="scientific-keypad">
+                        <button class="key key-sci" data-val="sin(">sin</button>
+                        <button class="key key-sci" data-val="cos(">cos</button>
+                        <button class="key key-sci" data-val="tan(">tan</button>
+                        <button class="key key-sci" data-val="pi">π</button>
+
+                        <button class="key key-sci" data-val="asin(">asin</button>
+                        <button class="key key-sci" data-val="acos(">acos</button>
+                        <button class="key key-sci" data-val="atan(">atan</button>
+                        <button class="key key-sci" data-val="E">e</button>
+
+                        <button class="key key-sci" data-val="ln(">ln</button>
+                        <button class="key key-sci" data-val="log(">log10</button>
+                        <button class="key key-sci" data-val="sqrt(">√</button>
+                        <button class="key key-sci" data-val="abs(">|x|</button>
+
+                        <button class="key key-sci" data-val="exp(">exp</button>
+                        <button class="key key-sci" data-val="x">x</button>
+                        <button class="key key-sci" data-val="factorial(">n!</button>
+                        <button class="key key-sci" data-val=",">,</button>
+                    </div>
+
+                    <!-- Calculus Keypad (Hidden by default, shown based on Mode) -->
+                    <div class="keypad calculus-grid hidden" id="calculus-keypad">
+                        <button class="key key-calc" data-val="diff(" title="Derivative: diff(expr, x)">d/dx</button>
+                        <button class="key key-calc" data-val="integrate(" title="Integral: integrate(expr, x)">∫ dx</button>
+                        <button class="key key-calc" data-val="limit(" title="Limit: limit(expr, x, target)">lim</button>
+                        <button class="key key-calc" data-val="oo" title="Infinity">∞</button>
+                        
+                        <button class="key key-calc" data-val="solve(" title="Solve Algebraic Eq">solve</button>
+                        <button class="key key-calc" data-val="dsolve(" title="Solve Differential Eq">dsolve</button>
+                        <button class="key key-calc" data-val="series(" title="Taylor Series: series(expr, x, point, order)">series</button>
+                        <button class="key key-calc" data-val="summation(" title="Summation: summation(expr, (i, start, end))">∑</button>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <button class="action-btn" id="btn-eval">EVALUATE // ENTER</button>
+                </div>
+            </section>
+
+            <!-- Right Side: Dashboard (History, Graphing, Equation Solver) -->
+            <section class="dashboard-panel">
+                <!-- Tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="graph">GRAPHING</button>
+                    <button class="tab-btn" data-tab="solver">EQ_SOLVER</button>
+                    <button class="tab-btn" data-tab="history">HISTORY_TAPE</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-contents">
+                    <!-- Graph Tab -->
+                    <div class="tab-pane active" id="pane-graph">
+                        <div class="graph-controls">
+                            <div class="input-group">
+                                <label for="graph-expr">f(x) =</label>
+                                <input type="text" id="graph-expr" placeholder="sin(x) * x" value="sin(x) * x">
+                            </div>
+                            <div class="range-inputs">
+                                <div class="num-input">
+                                    <label>x min</label>
+                                    <input type="number" id="plot-xmin" value="-10" step="1">
+                                </div>
+                                <div class="num-input">
+                                    <label>x max</label>
+                                    <input type="number" id="plot-xmax" value="10" step="1">
+                                </div>
+                                <button class="action-btn sm" id="btn-draw">PLOT</button>
+                            </div>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="graph-canvas"></canvas>
+                            <div class="canvas-overlay hidden" id="canvas-loader">
+                                <div class="scanner-line"></div>
+                                <span>RENDER_IN_PROGRESS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solver Tab -->
+                    <div class="tab-pane" id="pane-solver">
+                        <div class="solver-controls">
+                            <p class="panel-desc">Solve algebraic equations symbolicly. Enter equations of form `f(x) = g(x)` or `f(x) = 0`.</p>
+                            <div class="input-group">
+                                <label for="solve-eq">Equation</label>
+                                <input type="text" id="solve-eq" placeholder="x^2 - 5*x + 6 = 0">
+                            </div>
+                            <div class="input-group inline">
+                                <label for="solve-var">Variable</label>
+                                <input type="text" id="solve-var" value="x" class="sm-text">
+                                <button class="action-btn sm" id="btn-solve">SOLVE</button>
+                            </div>
+                        </div>
+                        <div class="solver-results" id="solver-results-box">
+                            <div class="terminal-prompt">&gt; AWAITING INPUT...</div>
+                        </div>
+                    </div>
+
+                    <!-- History Tab -->
+                    <div class="tab-pane" id="pane-history">
+                        <div class="history-actions">
+                            <span>SESSION_LOG</span>
+                            <button id="btn-clear-history" class="control-btn-text">CLEAR_LOG</button>
+                        </div>
+                        <div class="history-list" id="history-container">
+                            <div class="history-empty">No calculations in this session.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer / Status Bar -->
+        <footer class="console-footer">
+            <span class="system-time" id="footer-time">SYS_TIME: 22:57:09</span>
+            <span class="terminal-log" id="footer-log">SYSTEM STATUS: NOMINAL</span>
+            <span class="console-connection">HOST: 127.0.0.1:8000</span>
+        </footer>
+    </div>
+    <!-- Load Quantum Slate Client Logic -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
